@@ -11,8 +11,7 @@ export class MatriculasService {
         if (await this.repo.buscarPorAlunoTurma(alunoId, turmaId))
             throw new AppError("aluno já matriculado nesta turma", 409); // duplicidade
         const inscritos = await this.repo.contarPorTurma(turmaId);
-        if (inscritos >= turma.vagas) throw new AppError("turma sem vagas", 422); //
-        capacidade
+        if (inscritos >= turma.vagas) throw new AppError("turma sem vagas", 422); // capacidade
         return this.repo.criar({ alunoId, turmaId });
     }
 }

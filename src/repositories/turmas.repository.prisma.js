@@ -10,6 +10,9 @@ export class TurmasRepositoryPrisma {
     async buscarPorCodigoSemestre(codigo, semestre) {
         return prisma.turma.findUnique({ where: { codigo_semestre: { codigo, semestre } } });
     }
+    async buscarPorId(id) {
+        return prisma.turma.findUnique({ where: { id }, include: { curso: true } });
+    }
     async criar(dados) {
         return prisma.turma.create({
             data: dados, include: { curso: true }
