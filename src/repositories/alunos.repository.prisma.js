@@ -13,8 +13,6 @@ export class AlunosRepositoryPrisma {
     }
 
     async criar(dados) {
-        return prisma.aluno.create({
-            data: dados, matricula: []
-        });
+        return prisma.aluno.create({ data: dados });
     }
 }
