@@ -1,0 +1,17 @@
+<h1>Turmas</h1>
+<% if (turmas.length === 0) { %>
+<p>Nenhuma turma cadastrada.</p>
+<% } else { %>
+<table border="1" cellpadding="6">
+<thead><tr><th>#</th><th>Código</th><th>Semestre</th><th>Vagas</th><th>Curso</th></tr>
+</thead>
+<tbody>
+<% turmas.forEach(function (t) { %>
+<tr>
+<td>#<%= t.id %></td><td><%= t.codigo %></td><td><%= t.semestre %></td>
+<td><%= t.vagas %></td><td><%= t.curso ? t.curso.nome : "—" %></td>
+</tr>
+<% }); %>
+</tbody>
+</table>
+<% } %>
