@@ -26,3 +26,22 @@ export function validarTurma(req, res, next) {
     if (erros.length) return res.status(400).json({ erros });
     next();
 }
+
+export function validarAluno(req, res, next) {
+    const { nome, email } = req.body ?? {};
+    const erros = [];
+
+    if (typeof nome !== "string" || nome.trim().length < 3) erros.push("nome é obrigatório (mín. 3 caracteres)");
+    if (typeof email !== "string" || !email.includes("@")) erros.push("email inválido");
+    if (erros.length) return res.status(400).json({ erros });
+    next();
+}
+
+export function validarMatricula(req, res, next) {
+    const { alunoId, turmaId } = req.body ?? {};
+    const erros = [];
+    if (!Number.isInteger(alunoId) || alunoId < 1) erros.push("alunoId inválido");
+    if (!Number.isInteger(turmaId) || turmaId < 1) erros.push("turmaId inválido");
+    if (erros.length) return res.status(400).json({ erros });
+    next();
+}
